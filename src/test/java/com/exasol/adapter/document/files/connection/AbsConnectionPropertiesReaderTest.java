@@ -18,7 +18,6 @@ class AbsConnectionPropertiesReaderTest {
         assertAll(
                 () -> assertThat(properties.getAbsStorageAccountConnectionString(), equalTo("my-connectionstring")),
                 () -> assertThat(properties.getAbsContainerName(), equalTo("my-containername")));
-
     }
 
     private AbsConnectionProperties runReader(final String json) {

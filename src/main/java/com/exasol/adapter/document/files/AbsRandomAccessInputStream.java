@@ -1,7 +1,6 @@
 package com.exasol.adapter.document.files;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import java.io.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -19,7 +18,7 @@ class AbsRandomAccessInputStream extends RandomAccessInputStream {
 
     /**
      * Create a new instance of {@link AbsRandomAccessInputStream}.
-     * 
+     *
      * @param blobClient blobClient
      * @param fileSize   file size in bytes
      */
@@ -49,7 +48,7 @@ class AbsRandomAccessInputStream extends RandomAccessInputStream {
         LOGGER.finest("Performing single read at position.");
         if (this.position < getLength()) {
             final byte[] data;
-            try (var stream = this.blobClient.openInputStream(new BlobRange(position, 1L), null)) {
+            try (InputStream stream = this.blobClient.openInputStream(new BlobRange(position, 1L), null)) {
                 data = stream.readNBytes(1);
             } catch (final IOException exception) {
                 throw getReadFailedException(exception);
@@ -70,7 +69,7 @@ class AbsRandomAccessInputStream extends RandomAccessInputStream {
         final long remainingBytesInFile = getLength() - this.position;
         int actualReadLength = (int) Math.min(length, remainingBytesInFile);
         if (actualReadLength > 0) {
-            try (var stream = this.blobClient.openInputStream(new BlobRange(position, (long) actualReadLength), new BlobRequestConditions())) {
+            try (InputStream stream = this.blobClient.openInputStream(new BlobRange(position, (long) actualReadLength), new BlobRequestConditions())) {
                 actualReadLength = stream.read(targetBuffer);
             } catch (final IOException exception) {
                 throw getReadFailedException(exception);
