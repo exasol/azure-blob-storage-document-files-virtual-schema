@@ -8,8 +8,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.List;
 
-import org.junit.jupiter.api.Tag;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import com.azure.core.util.BinaryData;
 import com.azure.storage.blob.BlobContainerClient;
@@ -19,7 +18,12 @@ import com.exasol.adapter.document.files.abstestsetup.OnlineAbsTestSetup;
 
 @Tag("integration")
 class AbsTestContainerIT {
-    static AbsTestSetup absTestSetup = new OnlineAbsTestSetup();
+    static AbsTestSetup absTestSetup;
+
+    @BeforeAll
+    static void beforeAll() {
+        absTestSetup = new OnlineAbsTestSetup();
+    }
 
     @Test
     void emptyFilledContainer() {

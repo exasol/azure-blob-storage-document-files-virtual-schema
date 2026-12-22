@@ -16,15 +16,26 @@ public class OnlineAbsTestSetup implements AbsTestSetup {
     private final BlobServiceClient blobServiceClient;
 
     public OnlineAbsTestSetup() {
-        if (!Files.exists(Path.of(KEY_FILE))) {
+        this(Path.of(KEY_FILE));
+    }
+
+    OnlineAbsTestSetup(final Path keyFile) {
+        if (!Files.exists(keyFile)) {
             throw new IllegalStateException("Could not find " + KEY_FILE
                     + ". Please create a azure blob storage account, get the connection string and store it in this project as "
                     + KEY_FILE + ".");
         }
         try {
-            this.connectionString = Files.readString(Path.of(KEY_FILE));
-            this.blobServiceClient = new BlobServiceClientBuilder().connectionString(this.connectionString)
-                    .buildClient();
+            this.connectionString = Files.readString(keyFile).strip();
+            if (this.connectionString.isEmpty()) {
+                throw new IllegalStateException("Azure connection string in " + keyFile + " is empty.");
+            }
+            try {
+                this.blobServiceClient = new BlobServiceClientBuilder().connectionString(this.connectionString)
+                        .buildClient();
+            } catch (final IllegalArgumentException exception) {
+                throw new IllegalStateException("Azure connection string in " + keyFile + " is invalid.");
+            }
         } catch (final IOException exception) {
             throw new UncheckedIOException("Failed to read abs credentials from file.", exception);
         }
