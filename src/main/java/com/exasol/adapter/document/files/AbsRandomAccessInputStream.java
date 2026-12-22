@@ -1,7 +1,6 @@
 package com.exasol.adapter.document.files;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import java.io.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -19,9 +18,9 @@ class AbsRandomAccessInputStream extends RandomAccessInputStream {
 
     /**
      * Create a new instance of {@link AbsRandomAccessInputStream}.
-     * 
+     *
      * @param blobClient blobClient
-     * @param fileSize file size in bytes
+     * @param fileSize   file size in bytes
      */
     AbsRandomAccessInputStream(final BlobClient blobClient, final long fileSize) {
         this.blobClient = blobClient;
@@ -49,7 +48,7 @@ class AbsRandomAccessInputStream extends RandomAccessInputStream {
         LOGGER.finest("Performing single read at position.");
         if (this.position < getLength()) {
             final byte[] data;
-            try (var stream = this.blobClient.openInputStream(new BlobRange(position,1L),null)){
+            try (InputStream stream = this.blobClient.openInputStream(new BlobRange(position, 1L), null)) {
                 data = stream.readNBytes(1);
             } catch (final IOException exception) {
                 throw getReadFailedException(exception);
@@ -63,14 +62,14 @@ class AbsRandomAccessInputStream extends RandomAccessInputStream {
 
     @Override
     public int read(final byte[] targetBuffer, final int offset, final int length) {
-        LOGGER.log(Level.FINEST, "read - length: {0} - offset: {1}", new Object[]{length, offset});
+        LOGGER.log(Level.FINEST, "read - length: {0} - offset: {1}", new Object[] { length, offset });
         if (length == 0) {
             return 0;
         }
         final long remainingBytesInFile = getLength() - this.position;
         int actualReadLength = (int) Math.min(length, remainingBytesInFile);
         if (actualReadLength > 0) {
-            try (var stream = this.blobClient.openInputStream(new BlobRange(position, (long) actualReadLength),new BlobRequestConditions())){
+            try (InputStream stream = this.blobClient.openInputStream(new BlobRange(position, (long) actualReadLength), new BlobRequestConditions())) {
                 actualReadLength = stream.read(targetBuffer);
             } catch (final IOException exception) {
                 throw getReadFailedException(exception);

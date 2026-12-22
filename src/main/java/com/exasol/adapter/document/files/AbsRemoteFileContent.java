@@ -9,7 +9,6 @@ import com.exasol.adapter.document.documentfetcher.files.RemoteFileContent;
 import com.exasol.adapter.document.documentfetcher.files.randomaccessinputstream.RandomAccessInputStream;
 import com.exasol.adapter.document.documentfetcher.files.randomaccessinputstream.RandomAccessInputStreamCache;
 
-
 /**
  * {@link RemoteFileContent} for Azure Blob Storage.
  */
@@ -22,11 +21,11 @@ class AbsRemoteFileContent implements RemoteFileContent {
     /**
      * Create a new instance of {@link AbsRemoteFileContent}.
      * 
-     * @param blobContainerClient     ABS blobContainerClient
-     * @param fileToRead file to read
+     * @param blobContainerClient ABS blobContainerClient
+     * @param fileToRead          file to read
      */
     public AbsRemoteFileContent(final BlobContainerClient blobContainerClient, final AbsObjectDescription fileToRead,
-                                final ExecutorServiceFactory executorServiceFactory) {
+            final ExecutorServiceFactory executorServiceFactory) {
         this.blobContainerClient = blobContainerClient;
         this.fileToRead = fileToRead;
         this.executorServiceFactory = executorServiceFactory;
@@ -36,6 +35,7 @@ class AbsRemoteFileContent implements RemoteFileContent {
     public InputStream getInputStream() {
         return getFile().openInputStream();
     }
+
     private BlobClient getFile() {
         return this.blobContainerClient.getBlobClient(this.fileToRead.getName());
     }
@@ -45,6 +45,7 @@ class AbsRemoteFileContent implements RemoteFileContent {
         return new RandomAccessInputStreamCache(new AbsRandomAccessInputStream(getFile(), this.fileToRead.getSize()),
                 SIZE_1_MB);
     }
+
     @Override
     public Future<byte[]> loadAsync() {
         return this.executorServiceFactory.getExecutorService().submit(() -> getFile().downloadContent().toBytes());
