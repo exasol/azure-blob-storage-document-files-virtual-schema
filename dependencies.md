@@ -17,7 +17,7 @@
 | ----------------------------------------------- | --------------------------------- |
 | [Hamcrest][8]                                   | [BSD-3-Clause][9]                 |
 | [Virtual Schema for document data in files][0]  | [MIT License][1]                  |
-| [JUnit Jupiter Params][10]                      | [Eclipse Public License v2.0][11] |
+| [JUnit Jupiter (Aggregator)][10]                | [Eclipse Public License v2.0][11] |
 | [mockito-core][12]                              | [MIT][13]                         |
 | [Objenesis][14]                                 | [Apache License, Version 2.0][15] |
 | [Testcontainers :: JUnit Jupiter Extension][16] | [MIT][5]                          |

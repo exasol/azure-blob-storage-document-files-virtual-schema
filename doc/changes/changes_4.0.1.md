@@ -35,6 +35,8 @@ This update fixes vulnerabilities in dependencies.
 * Updated `com.exasol:test-db-builder-java:4.0.3` to `5.0.0`
 * Updated `com.exasol:udf-debugging-java:0.6.22` to `1.0.0`
 * Updated `com.exasol:virtual-schema-common-document-files:10.0.1` to `10.0.2`
+* Removed `org.junit.jupiter:junit-jupiter-params:6.1.3`
+* Added `org.junit.jupiter:junit-jupiter:6.1.3`
 * Updated `org.mockito:mockito-core:5.24.0` to `5.25.0`
 
 ### Plugin Dependency Updates
