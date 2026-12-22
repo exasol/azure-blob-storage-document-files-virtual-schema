@@ -13,6 +13,9 @@ src/assembly/all-dependencies.xml          linguist-generated=true
 doc/changes/changelog.md                   linguist-generated=true
 SECURITY.md                                linguist-generated=true
 
+src/test/resources/logging.properties linguist-generated=true
+versionsMavenPluginRules.xml linguist-generated=true
+
 cloudSetup/.terraform.lock.hcl linguist-generated=true
 
 .settings/org.eclipse.jdt.core.prefs linguist-generated=true
